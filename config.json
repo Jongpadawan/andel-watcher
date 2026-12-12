@@ -3,7 +3,7 @@
   "zipRanges": [[1000, 2500], [2700, 2700], [2720, 2720]],
 
   "minPrice": null,
-  "maxPrice": null,
+  "maxPrice": 3000000,
   "minArea": null,
   "maxArea": null,
   "minRooms": null,
