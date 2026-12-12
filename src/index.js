@@ -36,7 +36,9 @@ function loadState() {
 async function main() {
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
   const state = loadState();
-  const now = new Date().toISOString();
+  // Day precision: seen.json then only changes (and gets committed) when a
+  // listing appears or once a day, not on every 10-minute run.
+  const now = new Date().toISOString().slice(0, 10);
   const ntfy = {
     server: env('NTFY_SERVER') || 'https://ntfy.sh/',
     topic: env('NTFY_TOPIC'),
