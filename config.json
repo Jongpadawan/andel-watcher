@@ -1,0 +1,15 @@
+{
+  "municipalities": ["København", "Frederiksberg"],
+  "zipRanges": [[1000, 2500], [2700, 2700], [2720, 2720]],
+
+  "minPrice": null,
+  "maxPrice": null,
+  "minArea": null,
+  "maxArea": null,
+  "minRooms": null,
+
+  "andelsboliger": {
+    "areaPath": "/andel/koebenhavn",
+    "pagesPerRun": 5
+  }
+}

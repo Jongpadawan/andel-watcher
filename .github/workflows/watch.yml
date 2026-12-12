@@ -1,0 +1,47 @@
+name: Watch for new andelsboliger
+
+on:
+  schedule:
+    # Every 10 minutes. In a PRIVATE repo this uses ~4,300 of your 2,000 free
+    # Actions minutes a month: change to '*/30 * * * *' there, or make the repo public.
+    - cron: '*/10 * * * *'
+    # Once a day: read every page of andelsboliger.dk, not just the first few.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      deep:
+        description: 'Read every page of every source'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check listings
+        run: node src/index.js
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DEEP: ${{ github.event.schedule == '17 4 * * *' || inputs.deep == true }}
+
+      - name: Save seen listings
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/seen.json
+          git diff --cached --quiet || (git commit -m 'Update seen listings' && git push)
